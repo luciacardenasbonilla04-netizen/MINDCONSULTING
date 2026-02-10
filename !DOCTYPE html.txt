@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindConsulting | Neuromarketing & Growth Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+        :root {
+            --primary-purple: #8B5CF6;
+            --primary-pink: #EC4899;
+            --dark-bg: #0F172A;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #A78BFA 0%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            transition: all 0.3s ease;
+        }
+
+        .gradient-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 50px;
+            width: 100%;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #EC4899;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-container:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        .star-pink {
+            color: #EC4899;
+            filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.5));
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden text-left">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tighter uppercase">
+                Mind<span class="gradient-text font-light italic">Consulting</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-xs font-semibold tracking-widest uppercase text-slate-300">
+                <a href="#sobre-mi" class="hover:text-pink-400 transition">Sobre mí</a>
+                <a href="#testimonios" class="hover:text-pink-400 transition">Testimonios</a>
+                <a href="#calculadora" class="hover:text-pink-400 transition">Scanner</a>
+                <a href="#contacto" class="gradient-btn text-white px-5 py-2 rounded-full transition shadow-lg shadow-purple-500/20">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/34618731192?text=Hola%20Luc%C3%ADa!!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20como%20aumentar%20las%20ventas%20de%20mi%20negocio" class="whatsapp-float flex items-center gap-2 px-6" target="_blank">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.32 0-4.519.903-6.16 2.544-1.64 1.641-2.543 3.841-2.543 6.162 0 1.56.403 3.084 1.167 4.43L3.031 23.5l4.314-1.127c1.3.707 2.756 1.08 4.24 1.08h.004c2.319 0 4.518-.903 6.159-2.544 1.641-1.641 2.544-3.841 2.544-6.162 0-2.321-.903-4.52-2.544-6.161-1.641-1.641-3.841-2.544-6.162-2.544zM16.5 16.035c-.193.543-1.135 1.062-1.57 1.132-.434.071-.859.106-2.433-.523-1.575-.629-2.583-2.227-2.662-2.332-.079-.106-.653-.872-.653-1.666s.41-.1.173-.55c.237-.45.41-.65.237-.417-.174-.233-.079-.106-.119-.189-.039-.082-.316-.763-.434-1.04-.114-.27-.229-.23-.316-.233h-.27c-.093 0-.244.035-.371.173-.127.138-.485.474-.485 1.153s.495 1.334.564 1.43c.069.096.974 1.487 2.36 2.086.329.143.587.228.788.291.331.106.632.091.87.056.265-.04.814-.333.93-.655.116-.322.116-.599.081-.655-.035-.056-.127-.091-.267-.16z"/></svg>
+        <span class="text-sm font-bold uppercase tracking-wider">¿Hablamos?</span>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-32 px-6 overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-purple-600/20 blur-[120px] rounded-full"></div>
+        <div class="absolute top-1/2 -right-24 w-80 h-80 bg-pink-600/20 blur-[100px] rounded-full"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-bold mb-8 leading-tight">
+                El cerebro no compra por lógica. <br>
+                <span class="italic gradient-text">Compra por instinto.</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-12 font-light leading-relaxed text-center">
+                Gracias al <span class="text-white font-semibold">Neuromarketing</span> vas a poder conocer lo que tu cliente busca, así vas a conseguir <span class="text-white font-bold italic underline decoration-pink-500 decoration-2 underline-offset-4">soluciones reales.</span>
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-5">
+                <a href="https://wa.me/34618731192?text=Hola%20Luc%C3%ADa!!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20como%20aumentar%20las%20ventas%20de%20mi%20negocio" target="_blank" class="gradient-btn text-white px-12 py-5 rounded-full font-bold shadow-xl shadow-pink-500/20 text-center uppercase tracking-widest text-sm">Escalar mi facturación</a>
+                <a href="#sobre-mi" class="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-12 py-5 rounded-full font-bold transition-all text-center uppercase tracking-widest text-sm text-center">Saber más</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="py-28 px-6 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-5 gap-12 items-center text-left">
+                <div class="md:col-span-2 relative">
+                    <div class="profile-container glass-card aspect-[4/5] rounded-[2rem] overflow-hidden relative group shadow-2xl shadow-purple-500/10 text-left">
+                        <img src="https://lh3.googleusercontent.com/d/1kQLho_Jr9AzKvv1CA2EbWgKZh_Q2iaEq" alt="Lucía Cárdenas" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800'">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-2xl border-pink-500/40 z-20 backdrop-blur-xl text-left">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-pink-500 mb-1 text-left">Resultados Garantizados</p>
+                        <p class="text-2xl font-bold serif italic text-left">Crecimiento Exponencial</p>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest text-left">Neuromarketing Aplicado</p>
+                    </div>
+                </div>
+                <div class="md:col-span-3">
+                    <span class="gradient-text font-bold text-xs uppercase tracking-[0.4em]">Propósito y Autoridad</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-2 text-left">Lucía Cárdenas</h2>
+                    <p class="text-pink-500 font-bold tracking-[0.2em] uppercase text-sm mb-8 text-left">Fundadora de MindConsulting</p>
+                    
+                    <div class="space-y-6 text-slate-300 leading-relaxed text-lg font-light text-left">
+                        <p>
+                            Mi enfoque es directo: <span class="text-white font-medium italic">hago que los negocios no solo sobrevivan, sino que prosperen.</span> En <span class="text-white font-bold">MindConsulting</span> aplicamos estrategias de <span class="text-pink-400 font-semibold">Neuromarketing</span> para diagnosticar fugas y garantizar una transformación radical.
+                        </p>
+                        <p>
+                            Formada de la mano de grandes figuras como <span class="text-purple-400 font-bold">Silvia Guinart</span> y <span class="text-pink-400 font-bold">Jurgen Klaric</span>, he aprendido que la venta es un <span class="text-white underline decoration-pink-500/50 underline-offset-4">proceso científico.</span>
+                        </p>
+                        <p>
+                            Tras auditar proyectos para gigantes como <span class="text-white font-medium">Movistar, Mapfre o Hilton Hotels</span>, mi objetivo hoy es liderar tu transformación radical. Mi foco está en <span class="italic text-white font-semibold underline decoration-pink-500 decoration-2 underline-offset-8 text-left">escalar tu facturación mediante estrategias con resultados de alto impacto.</span>
+                        </p>
+                        <p class="text-sm font-semibold text-pink-500 tracking-wider uppercase pt-4 text-left">Estoy aquí para hacerte ganar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-28 px-6">
+        <div class="max-w-6xl mx-auto text-left">
+            <div class="mb-16 text-left">
+                <span class="gradient-text font-bold text-xs uppercase tracking-[0.4em]">Experiencias Reales</span>
+                <h2 class="text-4xl font-bold mt-4 italic serif text-left">Sin rodeos ni frases hechas</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="glass-card p-8 rounded-3xl relative hover:border-pink-500/30 transition-colors text-left">
+                    <div class="flex mb-6 space-x-1 text-left">
+                        <span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span>
+                    </div>
+                    <p class="text-slate-300 mb-8 font-light italic leading-relaxed text-left">"Sinceramente, me daba pánico seguir gastando en Facebook Ads sin ver un retorno claro. Lucía me hizo ver que el problema no era la herramienta, sino que mi mensaje espantaba al cliente que sí tiene dinero."</p>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6 text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold border border-white/10 text-left">JD</div>
+                        <div class="text-left">
+                            <p class="text-sm font-bold text-left">Javier D.</p>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest text-left">Medicina Estética Avanzada</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl relative border-pink-500/20 shadow-2xl shadow-pink-500/5 text-left">
+                    <div class="flex mb-6 space-x-1 text-left">
+                        <span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span>
+                    </div>
+                    <p class="text-slate-300 mb-8 font-light italic leading-relaxed text-left">"Lo que más me gustó es que no me vendió humo. Me puso los datos delante y me dijo exactamente por dónde se me escapaba la facturación. Ha sido como ponerle gafas de realidad aumentada a mi negocio."</p>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6 text-left text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold border border-white/10 text-left text-left">MA</div>
+                        <div class="text-left">
+                            <p class="text-sm font-bold text-left">María A.</p>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest text-left">Consultoría Boutique</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl relative hover:border-pink-500/30 transition-colors text-left text-left">
+                    <div class="flex mb-6 space-x-1 text-left text-left">
+                        <span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span><span class="star-pink text-xl">★</span>
+                    </div>
+                    <p class="text-slate-300 mb-8 font-light italic leading-relaxed text-left text-left">"Venía de trabajar con agencias que solo me hablaban de 'clics'. Lucía fue la primera que me habló de 'instintos'. Cambiamos el enfoque de los cierres de venta y dejamos de pelear por cada euro."</p>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6 text-left text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold border border-white/10 text-left text-left">RL</div>
+                        <div class="text-left">
+                            <p class="text-sm font-bold text-left">Roberto L.</p>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest text-left">Inversiones Inmobiliarias</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scanner de Fugas -->
+    <section id="calculadora" class="py-28 bg-slate-900/50 px-6 border-y border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20 items-center text-left">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4 italic serif text-left">Scanner de Fugas de Capital</h2>
+                    <!-- TEXTO ACTUALIZADO: "IGNORANDO EL CEREBRO" -->
+                    <div class="mb-8 text-slate-400 font-light leading-relaxed text-left">
+                        <p class="mb-4">¿Sabías que el <span class="text-white font-bold italic">40% de tu presupuesto de marketing</span> suele perderse por no entender cómo decide el cerebro de tu cliente?</p>
+                        <p>Este simulador analiza el impacto real de tu inversión actual. Muchas empresas inyectan capital en canales que solo atraen curiosos, <span class="text-pink-500 font-semibold italic underline decoration-pink-500/30 decoration-2 underline-offset-4">ignorando el cerebro</span> y las motivaciones reales que impiden que el cliente de alto valor tome la decisión de compra.</p>
+                    </div>
+                    
+                    <div class="space-y-8 glass-card p-8 rounded-3xl text-left">
+                        <div class="text-left">
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-4 text-slate-300 text-left">Inversión Mensual Estimada</label>
+                            <input type="range" id="rangeBudget" min="0" max="20000" step="500" value="5000" class="w-full">
+                            <div class="flex justify-between text-sm mt-4 font-mono text-left">
+                                <span id="labelBudget" class="text-pink-500 font-bold text-xl text-left">5.000€</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden text-left">
+                    <div class="chart-container text-left">
+                        <canvas id="leakChart"></canvas>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-white/5 text-left text-left">
+                        <p class="text-xs text-slate-500 uppercase font-bold mb-1 text-left text-left">Fuga Anual Acumulada</p>
+                        <p id="annualLeak" class="text-4xl font-bold text-pink-500 serif italic text-left text-left">-- €</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto WhatsApp -->
+    <section id="contacto" class="py-32 px-6 relative overflow-hidden bg-slate-950">
+        <div class="max-w-3xl mx-auto relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-8 italic serif text-center">¿Hablamos por WhatsApp?</h2>
+            <div class="glass-card p-12 rounded-[3rem] border-white/10 shadow-2xl text-center">
+                <a href="https://wa.me/34618731192?text=Hola%20Luc%C3%ADa!!%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20como%20aumentar%20las%20ventas%20de%20mi%20negocio" 
+                   target="_blank"
+                   class="gradient-btn inline-flex items-center justify-center gap-4 w-full py-6 rounded-2xl font-bold uppercase tracking-[0.2em] text-sm shadow-xl shadow-pink-500/30 text-center">
+                    Contactar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-24 bg-slate-950 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto text-center text-center">
+            <p class="text-slate-500 text-[10px] tracking-[0.2em] uppercase text-center">© 2026 MindConsulting.</p>
+        </div>
+    </footer>
+
+    <script>
+        let leakChart;
+        function updateCalculator() {
+            const budget = parseInt(document.getElementById('rangeBudget').value);
+            document.getElementById('labelBudget').innerText = budget.toLocaleString() + "€";
+            const yearlyLeak = (budget * 0.40) * 12;
+            document.getElementById('annualLeak').innerText = yearlyLeak.toLocaleString() + " €";
+            const dataPoints = [budget, budget * 0.6];
+            
+            if (leakChart) {
+                leakChart.data.datasets[0].data = dataPoints;
+                leakChart.update();
+            } else {
+                const ctx = document.getElementById('leakChart').getContext('2d');
+                leakChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Inversión', 'Eficiencia Neuro'],
+                        datasets: [{
+                            data: dataPoints,
+                            backgroundColor: ['rgba(255, 255, 255, 0.05)', '#EC4899'],
+                            borderRadius: 12
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { 
+                            y: { display: false }, 
+                            x: { 
+                                grid: { display: false }, 
+                                ticks: { color: '#94a3b8', font: { size: 10, weight: 'bold' } } 
+                            } 
+                        }
+                    }
+                });
+            }
+        }
+        document.getElementById('rangeBudget').addEventListener('input', updateCalculator);
+        window.addEventListener('load', updateCalculator);
+    </script>
+</body>
+</html>
